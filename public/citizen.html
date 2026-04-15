@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Citizen Dashboard - Smart Accident Reporting</title>
+    <link rel="icon" href="/favicon.ico">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Citizen Dashboard</h1>
+            <button id="logoutBtn">Logout</button>
+        </header>
+        <div class="dashboard">
+            <h2>Report Accident</h2>
+            <form id="reportForm">
+                <div class="accident-type-group">
+                    <p class="accident-type-label">Accident Type</p>
+                    <div class="accident-type-buttons" id="accidentTypeButtons">
+                        <button type="button" class="accident-type-btn" data-accident-type="Minor">Minor</button>
+                        <button type="button" class="accident-type-btn" data-accident-type="Major">Major</button>
+                        <button type="button" class="accident-type-btn" data-accident-type="Fatal">Fatal</button>
+                    </div>
+                    <input type="hidden" id="accidentType" required>
+                </div>
+                <button type="button" id="getLocationBtn">Get Current Location</button>
+                <input type="text" id="latitude" placeholder="Latitude" readonly>
+                <input type="text" id="longitude" placeholder="Longitude" readonly>
+                <button type="submit">Submit Report</button>
+            </form>
+            <div id="message"></div>
+            <h2>My Reports</h2>
+            <div id="myReports"></div>
+        </div>
+    </div>
+        <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"
+        integrity="sha384-mZLF4UVrpi/QTWPA7BjNPEnkIfRFn4ZEO3Qt/HFklTJBj/gBOV8G3HcKn4NfQblz"
+        crossorigin="anonymous"></script>
+        <script src="js/config.js"></script>
+        <script src="js/app.js"></script>
+    <script src="js/socket.js"></script>
+</body>
+</html>

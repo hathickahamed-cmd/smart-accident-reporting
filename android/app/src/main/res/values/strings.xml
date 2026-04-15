@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Smart Accident Reporting System</string>
+    <string name="title_activity_main">Smart Accident Reporting System</string>
+    <string name="package_name">com.smartaccident.reporting</string>
+    <string name="custom_url_scheme">com.smartaccident.reporting</string>
+</resources>

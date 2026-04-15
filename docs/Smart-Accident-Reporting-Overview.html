@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Smart Accident Reporting System - Project Overview</title>
+  <style>
+    body { font-family: Arial, sans-serif; line-height: 1.5; margin: 32px; color: #111; }
+    h1 { margin-bottom: 8px; }
+    h2 { margin-top: 20px; }
+    code { background: #f5f5f5; padding: 2px 4px; border-radius: 4px; }
+    .section { margin-bottom: 14px; }
+  </style>
+</head>
+<body>
+  <h1>Smart Accident Reporting System - Project Overview</h1>
+
+  <div class="section">
+    <h2>1. Abstract</h2>
+    <p>Smart Accident Reporting System is a web and Android-ready application that helps citizens report accidents and enables police and ambulance responders to track and update response status in real time. The system provides role-based dashboards, live updates using Socket.IO, and map-based visualization with routing. It is implemented with Node.js/Express, MySQL, and a static frontend, then packaged for Android with Capacitor.</p>
+  </div>
+
+  <div class="section">
+    <h2>2. Problem Statement</h2>
+    <p>Emergency response systems often suffer from delayed reporting, lack of real-time status visibility, and poor location accuracy. This project provides a unified system for accident reporting and live responder coordination.</p>
+  </div>
+
+  <div class="section">
+    <h2>3. Objectives</h2>
+    <ul>
+      <li>Provide a simple citizen interface to report accidents with GPS location.</li>
+      <li>Assign and track responder status updates in real time.</li>
+      <li>Show accident locations and routing to responders on a map.</li>
+      <li>Support Android deployment without rewriting the frontend.</li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <h2>4. Scope</h2>
+    <ul>
+      <li>Web frontend with role-based dashboards.</li>
+      <li>Backend API for authentication, reporting, and status updates.</li>
+      <li>Real-time updates via Socket.IO.</li>
+      <li>Mapping using Leaflet and OpenStreetMap tiles.</li>
+      <li>Routing via OSRM through a backend proxy.</li>
+      <li>Android packaging using Capacitor.</li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <h2>5. Features</h2>
+    <ul>
+      <li>Role-based login (Citizen, Police, Ambulance).</li>
+      <li>Accident reporting with GPS coordinates.</li>
+      <li>Real-time notifications and status updates.</li>
+      <li>Map view for responders.</li>
+      <li>Routing from responder location to incident location.</li>
+      <li>MySQL persistence for users, reports, and status history.</li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <h2>6. Technology Stack</h2>
+    <ul>
+      <li>Backend: Node.js, Express.js, MySQL, Socket.IO</li>
+      <li>Frontend: HTML, CSS, JavaScript</li>
+      <li>Auth: JWT</li>
+      <li>Maps: Leaflet + OpenStreetMap tiles</li>
+      <li>Routing: OSRM via server proxy</li>
+      <li>Android: Capacitor (WebView)</li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <h2>7. System Architecture</h2>
+    <p>Client (Web/Android WebView) &rarr; REST API (Express) &rarr; Socket.IO (real-time events) &rarr; MySQL database &rarr; OSRM routing server (proxied by backend)</p>
+  </div>
+
+  <div class="section">
+    <h2>8. Key Modules</h2>
+    <ul>
+      <li>Authentication: register/login, JWT token handling.</li>
+      <li>Reports: create, list, and view accident reports.</li>
+      <li>Status: responders update en-route / on-scene / completed.</li>
+      <li>Map: render report markers and route paths for responders.</li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <h2>9. API Endpoints (Core)</h2>
+    <ul>
+      <li>POST /api/auth/register</li>
+      <li>POST /api/auth/login</li>
+      <li>POST /api/reports</li>
+      <li>GET /api/reports</li>
+      <li>PUT /api/status/:responseId</li>
+      <li>GET /api/status/report/:reportId</li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <h2>10. Database Overview</h2>
+    <p>Tables:</p>
+    <ul>
+      <li>users (id, name, email, phone, password, role, location)</li>
+      <li>accident_reports (id, citizen_id, type, time, lat/lng, status)</li>
+      <li>response_status (id, report_id, responder_id, status, timestamps)</li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <h2>11. Android Packaging Notes</h2>
+    <ul>
+      <li>Android app uses Capacitor to host the same web frontend.</li>
+      <li>API base is configured for emulator using 10.0.2.2.</li>
+      <li>For real devices, API base must use the host machine LAN IP or a hosted backend.</li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <h2>12. Configuration</h2>
+    <p>Environment variables:</p>
+    <ul>
+      <li>DB_HOST, DB_USER, DB_PASSWORD, DB_NAME</li>
+      <li>JWT_SECRET</li>
+      <li>PORT</li>
+      <li>OSRM_BASE_URL (e.g., https://router.project-osrm.org)</li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <h2>13. How To Run (Development)</h2>
+    <ol>
+      <li>Configure MySQL and .env</li>
+      <li>npm install</li>
+      <li>npm start</li>
+      <li>Open http://localhost:3000</li>
+    </ol>
+  </div>
+
+  <div class="section">
+    <h2>14. Limitations</h2>
+    <ul>
+      <li>Requires network connectivity for real-time updates and routing.</li>
+      <li>Public OSRM server has rate limits and no SLA.</li>
+      <li>Real device testing requires backend hosted or reachable over LAN.</li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <h2>15. Future Improvements</h2>
+    <ul>
+      <li>Offline caching for maps and reports.</li>
+      <li>Advanced dispatch logic (closest responder by live GPS).</li>
+      <li>Incident media attachments (photos/videos).</li>
+    </ul>
+  </div>
+</body>
+</html>

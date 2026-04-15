@@ -1,0 +1,356 @@
+/* Smart Accident Reporting System Styles */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(180deg, #f4f7fb 0%, #eef3f9 100%);
+    color: #333;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 24px;
+}
+
+h1, h2 {
+    color: #2c3e50;
+    margin-bottom: 20px;
+}
+
+.container > h1 {
+    text-align: center;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+    padding: 16px 20px;
+    border: 1px solid #dbe6f3;
+    border-radius: 12px;
+    background: #ffffff;
+    box-shadow: 0 8px 24px rgba(26, 44, 72, 0.06);
+}
+
+header h1 {
+    margin: 0;
+    font-size: 1.35rem;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+    color: #1f2f45;
+}
+
+.login-form, .register-form {
+    max-width: 400px;
+    margin: 0 auto;
+    background: white;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+input, select, textarea, button {
+    display: block;
+    width: 100%;
+    margin-bottom: 15px;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 16px;
+}
+
+button {
+    background-color: #3498db;
+    color: white;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.login-form button,
+.register-form button {
+    border-radius: 9999px;
+    min-height: 44px;
+    font-weight: 600;
+    letter-spacing: 0.2px;
+}
+
+button:hover {
+    background-color: #2980b9;
+}
+
+#logoutBtn {
+    background-color: #e74c3c;
+    width: auto;
+    min-width: 88px;
+    padding: 8px 12px;
+    margin: 0;
+    font-size: 0.88rem;
+    font-weight: 600;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(231, 76, 60, 0.2);
+}
+
+#logoutBtn:hover {
+    background-color: #c0392b;
+}
+
+.dashboard {
+    background: white;
+    padding: 24px;
+    border-radius: 14px;
+    border: 1px solid #dbe6f3;
+    box-shadow: 0 10px 30px rgba(26, 44, 72, 0.07);
+}
+
+.accident-type-group {
+    margin-bottom: 15px;
+}
+
+.accident-type-label {
+    width: min(420px, 100%);
+    margin-left: auto;
+    margin-right: auto;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #25354a;
+    text-align: center;
+}
+
+.accident-type-buttons {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    width: min(420px, 100%);
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.accident-type-btn {
+    margin-bottom: 0;
+    background-color: #e8f1fb;
+    color: #1f2f45;
+    border: 1px solid #c8daee;
+}
+
+.accident-type-btn:hover {
+    background-color: #d8e8f8;
+}
+
+.accident-type-btn.active {
+    background-color: #3498db;
+    color: #fff;
+    border-color: #3498db;
+}
+
+/* Citizen dashboard action buttons */
+#reportForm #getLocationBtn {
+    background-color: #3498db;
+    color: #fff;
+    border: none;
+    font-weight: 600;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(31, 78, 121, 0.12);
+    width: min(280px, 100%);
+    margin-left: auto;
+    margin-right: auto;
+}
+
+#reportForm #getLocationBtn:hover {
+    background-color: #2980b9;
+}
+
+#reportForm #getLocationBtn:active {
+    transform: translateY(1px);
+}
+
+#reportForm button[type="submit"] {
+    background-color: #3498db;
+    color: #fff;
+    border: none;
+    font-weight: 700;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(31, 154, 84, 0.24);
+    width: min(280px, 100%);
+    margin-left: auto;
+    margin-right: auto;
+}
+
+#reportForm button[type="submit"]:hover {
+    background-color: #2980b9;
+}
+
+#reportForm button[type="submit"]:active {
+    transform: translateY(1px);
+}
+
+#reportForm #getLocationBtn:focus-visible,
+#reportForm button[type="submit"]:focus-visible {
+    outline: 3px solid rgba(52, 152, 219, 0.35);
+    outline-offset: 2px;
+}
+
+#reportForm #latitude,
+#reportForm #longitude {
+    width: min(280px, 100%);
+    margin-left: auto;
+    margin-right: auto;
+}
+
+#reportForm + #message {
+    width: min(280px, 100%);
+    margin-left: auto;
+    margin-right: auto;
+}
+/* Police/Ambulance dashboard layout */
+.dashboard > h2:nth-of-type(1) {
+    margin-bottom: 12px;
+}
+
+.dashboard > h2:nth-of-type(2) {
+    margin-top: 26px;
+    margin-bottom: 12px;
+}
+
+#reportsList {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 16px;
+}
+
+.report-item {
+    border: 1px solid #dbe6f3;
+    padding: 16px;
+    border-radius: 12px;
+    background-color: #fdfefe;
+    box-shadow: 0 4px 14px rgba(28, 43, 66, 0.06);
+}
+
+.report-item h3 {
+    margin-bottom: 10px;
+    color: #1f2f45;
+    font-size: 1.05rem;
+    line-height: 1.3;
+}
+
+.report-item p {
+    margin-bottom: 8px;
+    color: #3f5168;
+    font-size: 0.95rem;
+}
+
+.report-item p strong {
+    color: #25354a;
+}
+
+.report-item button {
+    margin-top: 8px;
+    margin-right: 8px;
+    width: auto;
+    min-width: 102px;
+    padding: 9px 12px;
+    font-size: 14px;
+}
+
+#map {
+    border: 1px solid #dbe6f3;
+    border-radius: 12px;
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,0.4), 0 4px 14px rgba(28, 43, 66, 0.06);
+    overflow: hidden;
+}
+
+.status-reported { color: #2c3e50; }
+.status-assigned { color: #f39c12; }
+.status-en_route { color: #3498db; }
+.status-on_scene { color: #9b59b6; }
+.status-transporting { color: #e67e22; }
+.status-completed { color: #27ae60; }
+
+#message,
+.message {
+    margin-top: 20px;
+    padding: 10px;
+    border-radius: 4px;
+    text-align: center;
+}
+
+.success {
+    background-color: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+}
+
+.message.notice {
+    background-color: #ffffff;
+    color: #1f2f45;
+    border: 1px solid #dbe6f3;
+    border-radius: 10px;
+    box-shadow: 0 8px 22px rgba(26, 44, 72, 0.12);
+    font-weight: 600;
+}
+
+.error {
+    background-color: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+}
+
+@media (max-width: 768px) {
+    .container {
+        padding: 12px;
+    }
+
+    header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 14px;
+    }
+
+    #logoutBtn {
+        width: auto;
+    }
+
+    .login-form, .register-form {
+        padding: 20px;
+    }
+
+    .dashboard {
+        padding: 16px;
+    }
+
+    .accident-type-buttons {
+        grid-template-columns: 1fr;
+    }
+
+    .accident-type-label {
+        width: 100%;
+    }
+
+    #reportForm #getLocationBtn,
+    #reportForm button[type="submit"] {
+        width: 100%;
+    }
+
+    #reportForm #latitude,
+    #reportForm #longitude {
+        width: 100%;
+    }
+
+    #reportsList {
+        grid-template-columns: 1fr;
+    }
+
+    .report-item button {
+        width: 100%;
+        margin-right: 0;
+    }
+}

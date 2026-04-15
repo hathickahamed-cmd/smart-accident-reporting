@@ -1,0 +1,9 @@
+{
+  "appId": "com.smartaccident.reporting",
+  "appName": "Smart Accident Reporting",
+  "webDir": "public",
+  "server": {
+    "androidScheme": "http",
+    "cleartext": true
+  }
+}
